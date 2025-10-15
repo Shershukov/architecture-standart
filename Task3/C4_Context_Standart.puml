@@ -1,0 +1,17 @@
+@startuml C4_Context_Warmhouse
+!include samples/C4.puml
+!include samples/C4_Context.puml
+!include samples/C4_Component.puml
+
+title "Текущая архитектура приложения "Стандарт""
+
+Person(user, "Пользователь")
+Person(manager, "Менеджер")
+Container(web_app, "internet-bank", "ASP.NET MVC 4.5, Oracle", "Интернет-банк")
+Container(abs, "АБС", "MS SQL, Oracle, PHP, React.js, ASP.NET MVC 4.5", "")
+
+Rel_D(user, web_app, "Используя", "HTTPS")
+Rel_D(manager, web_app, "Используя", "HTTPS")
+Rel_D(manager, abs, "Используя", "HTTPS")
+Rel_R(web_app, abs, "Используя", "HTTPS")
+@enduml

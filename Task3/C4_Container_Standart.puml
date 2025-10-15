@@ -1,0 +1,34 @@
+@startuml C4_Context_Warmhouse
+!include samples/C4.puml
+!include samples/C4_Context.puml
+!include samples/C4_Component.puml
+
+title "Интернет-банк "Стандарт""
+
+Person(user, "Пользователь")
+Person(manager, "Менеджер")
+System_Boundary(c1, "Банк Стандарт") {
+ Container(internet_bank, "Интернет-банк", "ASP.NET MVC 4.5, Oracle")
+ Container(abs, "АБС", "MS SQL, Oracle, PHP, React.js, ASP.NET MVC 4.5")
+ Container(notification_service, "Сервис уведомлений", "ASP.NET MVC 4.5, Oracle")
+ Component(kafka_component, "Kafka")
+}
+System_Ext(sms, "CMC-Шлюз")
+System_Ext(email, "Email server")
+
+Rel_D(user, internet_bank, "Используя", "HTTPS")
+Rel_D(manager, internet_bank, "Используя", "HTTPS")
+Rel_D(manager, abs, "Используя", "HTTPS")
+Rel_R(internet_bank, abs, "Используя", "HTTPS")
+
+
+Rel_D(internet_bank, kafka_component, "Writes")
+Rel_L(kafka_component, notification_service, "Reads")
+
+Rel_D(notification_service, sms, "Используя", "HTTPS")
+Rel_U(sms, user, "Отправка СМС", "")
+
+Rel_L(notification_service, email, "Используя", "HTTPS")
+Rel_U(email, manager, "Отправка email", "")
+
+@enduml

@@ -1,0 +1,22 @@
+@startuml C4_Context_Warmhouse
+!include samples/C4.puml
+!include samples/C4_Context.puml
+!include samples/C4_Component.puml
+
+title "Архитектура взаимодействия банка "Стандарт" с колл-центром подрядчика"
+
+System_Boundary(c1, "Банк Стандарт") {
+    Container(abs, "АБС", "PHP, React.js, ASP.NET MVC 4.5", "")
+    ContainerDb(abs_db, "Bank Database", "MS SQL, Oracle")
+}
+System_Boundary(c2, "Колл-центр") {
+    Container(call_center_system, "Ситема колл-центра", "Unknown")
+    ContainerDb(call_center_db, "Call-center Database", "Unknown")
+}
+System_Ext(email, "Email server")
+
+Rel_D(abs, email, "Отправка email", "")
+Rel_D(abs, abs_db, "Reads", "")
+Rel_U(email, call_center_system, "Отправка email", "")
+Rel_D(call_center_system, call_center_db, "Writes", "")
+@enduml
